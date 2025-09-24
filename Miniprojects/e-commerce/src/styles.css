@@ -1,0 +1,111 @@
+
+/* Base */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  background: linear-gradient(180deg,#f0f6fb,#eef4fb);
+  color: #0b1220;
+  -webkit-font-smoothing:antialiased;
+  padding: 18px;
+}
+
+/* layout */
+.header-bar{
+  background: linear-gradient(90deg,#60a5fa,#8b5cf6);
+  color: #05202a;
+  padding: 12px 0;
+  box-shadow: 0 8px 30px rgba(14,165,233,0.08);
+  border-radius: 10px;
+}
+.header-bar .container{ display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; padding:0 12px; }
+.brand{ font-size:20px; font-weight:800; cursor:pointer; letter-spacing:0.4px; }
+.nav-links a{ margin-left:12px; color: #05202a; font-weight:700; text-decoration:none; }
+.cart-link{ position:relative; }
+.cart-badge{ display:inline-block; background:#05202a; color:#fff; padding:2px 8px; border-radius:999px; margin-left:8px; font-size:12px }
+
+/* site main */
+.site-main{ max-width:1100px; margin:20px auto; padding: 12px; }
+
+/* page title */
+.page-title{ margin:8px 0 14px; font-size:20px; }
+
+/* grid */
+.grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+
+/* product card */
+.product-card{
+  background: white; border-radius:12px; padding:14px;
+  border:1px solid rgba(12,18,28,0.06);
+  box-shadow: 0 8px 30px rgba(12,18,28,0.04);
+  display:flex; flex-direction:column; gap:8px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.product-card:hover{ transform: translateY(-6px); box-shadow: 0 14px 40px rgba(12,18,28,0.08); }
+.product-image{ width:100%; height:180px; object-fit:cover; border-radius:8px; background:#f6f6f6; }
+.product-info{ flex:1; display:flex; flex-direction:column; gap:8px; }
+.product-title{ font-weight:700; color:#0b1220; text-decoration:none; }
+.product-price{ color:#0b1220; font-weight:800; }
+
+/* product page */
+.product-hero{ display:flex; gap:24px; align-items:flex-start; }
+.product-page-image{ width:420px; height:420px; object-fit:cover; border-radius:12px; }
+.product-meta{ max-width:560px; }
+
+/* cart */
+.cart-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+.cart-item{ display:flex; gap:12px; align-items:center; padding:10px; border-radius:10px; background:white; border:1px solid rgba(12,18,28,0.04); }
+.cart-thumb{ width:90px; height:70px; object-fit:cover; border-radius:8px; }
+.cart-title{ font-weight:700; }
+.qty{ width:56px; padding:6px; }
+
+/* small utilities */
+.container{ max-width:1100px; margin:0 auto; }
+.center{ text-align:center; padding:24px; }
+.muted{ color:#64748b; }
+
+/* buttons */
+.btn{ border: none; padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+.btn.primary{ background: linear-gradient(90deg,#60a5fa,#2dd4bf); color:#05202a; box-shadow: 0 8px 28px rgba(38,198,218,0.08); }
+.btn.ghost{ background:transparent; border:1px solid rgba(12,18,28,0.06); color:#0b1220; }
+.icon-btn{ background:transparent; border:1px solid rgba(12,18,28,0.06); padding:6px 8px; border-radius:8px; }
+
+/* cards */
+.card{ background:white; border-radius:12px; padding:12px; border:1px solid rgba(12,18,28,0.04); box-shadow:0 8px 18px rgba(12,18,28,0.03); }
+
+/* errors */
+.error-block{ padding:12px; background:#fff3f3; border:1px solid #ffd6d6; color:#881d1d; border-radius:8px; }
+
+/* form errors */
+.form-error{ margin-top:6px; color:#b91c1c; background:#fff5f5; padding:8px; border-radius:8px; }
+
+/* footer */
+.site-footer{ text-align:center; color:#64748b; margin-top:30px; }
+
+/* small animations */
+@keyframes floatUp {
+  from { transform: translateY(6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.product-card{ animation: floatUp 400ms cubic-bezier(.2,.9,.3,1) both; }
+
+@keyframes pop {
+  0% { transform: scale(.96); opacity:0; }
+  60% { transform: scale(1.04); opacity:1; }
+  100% { transform: scale(1); opacity:1; }
+}
+.header-bar{ animation: pop 520ms cubic-bezier(.2,.9,.3,1) both; }
+
+@keyframes flipIn {
+  0% { transform: perspective(800px) rotateX(-20deg) translateY(14px); opacity:0; }
+  60% { transform: perspective(800px) rotateX(8deg) translateY(8px); opacity:1; }
+  100% { transform: perspective(800px) rotateX(0) translateY(0); opacity:1; }
+}
+.product-page .product-meta{ animation: flipIn 480ms cubic-bezier(.2,.9,.3,1) both; }
+
+/* responsive */
+@media (max-width:900px){
+  .product-hero{ flex-direction:column; align-items:center; }
+  .product-page-image{ width:100%; height:320px; }
+}
